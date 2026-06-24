@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Mechanics - Vehicle Breakdown Assistance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Metro Mechanics</h1>
+            <p>Your trusted vehicle breakdown assistant</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chatbox" class="chatbox">
+                <div id="messages" class="messages"></div>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="user_input" name="user_input" placeholder="Describe your issue..." required>
+                <button type="submit" class="send-btn">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('chat-form');
+        const messagesDiv = document.getElementById('messages');
+        const chatbox = document.getElementById('chatbox');
+
+        function autoScroll() {
+            chatbox.scrollTop = chatbox.scrollHeight;  // Ensure chatbox scrolls to the bottom
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const userInput = document.getElementById('user_input').value;
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.classList.add('message', 'user-message');
+            userMessageDiv.textContent = userInput;
+            messagesDiv.appendChild(userMessageDiv);
+
+            fetch('/ask', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({ 'user_input': userInput })
+            })
+            .then(response => response.json())
+            .then(data => {
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.classList.add('message', 'bot-message');
+                botMessageDiv.textContent = data.response;
+                messagesDiv.appendChild(botMessageDiv);
+
+                autoScroll();  // Scroll to the bottom after new bot message
+            });
+
+            document.getElementById('user_input').value = '';  // Clear input field
+            autoScroll();  // Scroll to the bottom after user message
+        });
+    </script>
+</body>
+</html>

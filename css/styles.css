@@ -1,0 +1,38 @@
+nav{
+    box-shadow: 0 2rem 1rem rgba(0, 0, 0, 0.15);
+    
+}
+nav{
+  background-image: url("images/background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+#containe{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid;
+  padding: 30px;
+  border-radius: 50px;
+  background-color: rgba(63, 176, 228, 0.473);
+}
+#containe:hover{
+  background-color: rgba(63, 176, 228, 0.144);
+}
+.forms{
+border: 3px solid;
+}
+
+.testimonial {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  background-color: #f9f9f9;
+}
+.testimonial img {
+  border-radius: 95%;
+  width: 100px;
+  height: 100px;
+}

@@ -1,0 +1,125 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.header {
+    padding: 20px;
+    background-color: #1e293b;
+    color: #fff;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 1rem;
+    color: #cbd5e1;
+}
+
+.chat-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    background-color: #f8fafc;
+}
+
+#chatbox {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    overflow-y: auto;  /* Enable vertical scrolling */
+    padding: 15px;
+    background-color: #e5e7eb;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    max-height: 400px;  /* Restrict max height to create space for scroll */
+}
+
+#chatbox .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-form {
+    display: flex;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 380px;
+    position: fixed;
+    align-items: center;
+    justify-items: center;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+.chat-form input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.send-btn {
+    padding: 10px 20px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.send-btn:hover {
+    background-color: #2563eb;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 8px;
+    max-width: 75%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: #3b82f6;
+    color: white;
+    align-self: flex-end;
+}
+
+.bot-message {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    align-self: flex-start;
+}
